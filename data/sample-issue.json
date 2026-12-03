@@ -1,0 +1,69 @@
+{
+  "slug": "warming-world-letter-2026-12-03",
+  "title": "Ten signals shaping climate work",
+  "publishedAt": "2026-12-03",
+  "intro": "Hello from The Warming World Letter. This week, the picture stretches from record heat to growing clean power, stubborn emissions and the cost of adapting to a warmer world. Ten reports follow, each linked to its original source. We checked them for this sample edition on 3 December 2026.",
+  "closing": "That is the brief. The original reports have the methods and regional detail behind these short notes, and we will keep following what changes in the data and in practice. See you in the next issue.",
+  "reports": [
+    {
+      "id": "climate-baseline", "headline": "The climate baseline keeps moving", "category": "Climate data", "region": "Global", "sourceName": "World Meteorological Organization",
+      "summary": "The World Meteorological Organization's State of the Global Climate 2025 says the years 2015 through 2025 were the hottest eleven years on record. It places 2025 as the second or third warmest year, at about 1.43°C above the 1850–1900 average.",
+      "detail": "The report also tracks ocean heat and extreme weather. For anyone writing a climate brief, this is a useful baseline: name the year and measure behind a temperature claim, then link readers to the underlying report.",
+      "sourceUrl": "https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025", "checkedAt": "2026-12-03"
+    },
+    {
+      "id": "energy-demand", "headline": "Energy demand and clean supply grew together", "category": "Energy", "region": "Global", "sourceName": "International Energy Agency",
+      "summary": "The IEA's Global Energy Review 2026 examines energy demand and emissions in 2025. Its key findings say solar PV supplied more than a quarter of the increase in global energy demand, while demand for oil, gas and coal also grew.",
+      "detail": "That combination matters when describing the transition. Growth in clean technology does not, by itself, show that fossil fuels are falling. The report gives both sides of the energy picture in one place.",
+      "sourceUrl": "https://www.iea.org/reports/global-energy-review-2026/key-findings", "checkedAt": "2026-12-03"
+    },
+    {
+      "id": "renewable-capacity", "headline": "Renewable power added another record year", "category": "Energy", "region": "Global", "sourceName": "International Renewable Energy Agency",
+      "summary": "IRENA's Renewable Capacity Statistics 2026 records 692 gigawatts of renewable power capacity added in 2025. Total installed renewable capacity reached 5,149 gigawatts at the end of that year.",
+      "detail": "Capacity is the amount that can generate power, not the electricity actually produced. Keep those two measures separate when comparing this report with electricity generation figures from other sources.",
+      "sourceUrl": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Mar/IRENA_DAT_RE_capacity_statistics_2026.pdf", "checkedAt": "2026-12-03"
+    },
+    {
+      "id": "emissions-gap", "headline": "The gap between pledges and pathways remains wide", "category": "Policy", "region": "Global", "sourceName": "UN Environment Programme",
+      "summary": "UNEP's Emissions Gap Report 2026 compares present climate pledges with the emissions cuts needed to limit future warming. Its executive summary says current national contributions fall well short of the cuts needed for a return pathway after exceeding 1.5°C.",
+      "detail": "The report also points to policies that have already reduced emissions. Its value is in connecting the size of the gap to actions that can be expanded, without treating a pledge as a cut already delivered.",
+      "sourceUrl": "https://wedocs.unep.org/items/7942ac84-f5ff-4f88-ae2e-2a1da1a3310d/full", "checkedAt": "2026-12-03"
+    },
+    {
+      "id": "heat-and-sea", "headline": "Heat showed up across land and sea", "category": "Climate data", "region": "Global", "sourceName": "Copernicus Climate Change Service",
+      "summary": "Copernicus's Global Climate Highlights 2025 follows surface air temperature, sea surface temperature, heat stress and sea ice. Its review says 2025 was the third warmest year on record and that sea surface temperatures stayed historically high.",
+      "detail": "The interactive graphics are useful when one global average hides what happened in particular regions or parts of the climate system. The report explains its data and methods alongside the charts.",
+      "sourceUrl": "https://climate.copernicus.eu/global-climate-highlights-2025", "checkedAt": "2026-12-03"
+    },
+    {
+      "id": "carbon-prices", "headline": "More emissions now face a carbon price", "category": "Finance", "region": "Global", "sourceName": "World Bank",
+      "summary": "The World Bank's State and Trends of Carbon Pricing 2026 reports that direct carbon pricing covers nearly 30% of global greenhouse gas emissions across 87 implemented policies. It includes emissions trading systems and carbon taxes.",
+      "detail": "Coverage tells us where a price applies; it does not tell us whether every price is high enough to change investment. The report is a starting point for comparing policy design, revenue and carbon credit markets across jurisdictions.",
+      "sourceUrl": "https://www.worldbank.org/en/publication/state-and-trends-of-carbon-pricing", "checkedAt": "2026-12-03"
+    },
+    {
+      "id": "climate-and-health", "headline": "Health is part of the climate story now", "category": "Health", "region": "Global", "sourceName": "World Health Organization",
+      "summary": "WHO's account of the 2026 Lancet Countdown describes growing climate-related health risks, including heat, drought and other extremes. The report tracks 54 indicators linking climate and health.",
+      "detail": "WHO also points to health gains from cleaner energy and stronger early warning systems. This is a source for telling a fuller story about climate action: the harms are already present, and some responses have immediate health value.",
+      "sourceUrl": "https://www.who.int/news/item/28-10-2026-climate-change-is-a-growing-health-emergency--lancet-countdown-warns", "checkedAt": "2026-12-03"
+    },
+    {
+      "id": "forests", "headline": "Forest loss slowed, but did not stop", "category": "Nature", "region": "Global", "sourceName": "Food and Agriculture Organization of the United Nations",
+      "summary": "FAO's Global Forest Resources Assessment 2025 estimates that forests cover about 4.14 billion hectares. It finds that the rate of deforestation slowed over recent decades, while forest area continues to be lost.",
+      "detail": "The difference between a slower loss and a gain matters. FAO's interactive assessment also shows how forest change varies by region, forest type and management, which gives a better picture than one worldwide number.",
+      "sourceUrl": "https://www.fao.org/interactive/2025/forest-resources-assessment/en/", "checkedAt": "2026-12-03"
+    },
+    {
+      "id": "national-plans", "headline": "National climate plans have a new synthesis", "category": "Policy", "region": "Global", "sourceName": "UN Climate Change",
+      "summary": "The UNFCCC's 2026 NDC Synthesis Report examines 127 new national climate contributions representing 154 Parties to the Paris Agreement, recorded between January 2024 and August 2026. It brings the plans together so readers can see what governments have said they intend to do.",
+      "detail": "A national contribution is a plan, not a record of completed emissions cuts. The synthesis is most useful alongside observed emissions data and implementation reports, so ambition and delivery stay distinct.",
+      "sourceUrl": "https://unfccc.int/process-and-meetings/the-paris-agreement/nationally-determined-contributions-ndcs/2026-ndc-synthesis-report", "checkedAt": "2026-12-03"
+    },
+    {
+      "id": "adaptation-finance", "headline": "Adaptation finance is still behind the need", "category": "Finance", "region": "Global", "sourceName": "UN Environment Programme",
+      "summary": "UNEP's Adaptation Gap Report 2026 says finance for adaptation still falls short of estimated needs, while implementation faces institutional barriers and climate impacts continue to grow. Its executive summary reports international public adaptation finance flows to developing countries in 2024 of US$28.2–31.7 billion.",
+      "detail": "The range is a reminder that figures depend on definitions and accounting. For a project team, the report offers a way to separate finance promised, finance delivered and adaptation work actually completed.",
+      "sourceUrl": "https://wedocs.unep.org/items/e3b5ca55-65d1-4c3c-aaf9-96630723e863/full", "checkedAt": "2026-12-03"
+    }
+  ]
+}

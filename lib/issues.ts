@@ -1,6 +1,5 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { list, put } from "@vercel/blob";
 
 export type Report = {
   id: string;
@@ -25,7 +24,6 @@ export type Issue = {
 
 const samplePath = path.join(process.cwd(), "data", "sample-issue.json");
 const archiveDir = path.join(process.cwd(), "data", "archive");
-const localDir = path.join(process.cwd(), ".local", "issues");
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function short(value: unknown, limit: number): value is string {
@@ -58,60 +56,23 @@ export function validateIssue(value: unknown): value is Issue {
   return true;
 }
 
-async function sampleIssues(): Promise<Issue[]> {
+// Every issue is a JSON file in data/: the first sample, plus one file per
+// edition in data/archive. A new issue is a new file, saved and pushed; Vercel
+// publishes it with the next deploy. An invalid file stops the build.
+async function readIssues(): Promise<Issue[]> {
   const files = (await fs.readdir(archiveDir)).filter((name) => name.endsWith(".json"));
   const paths = [samplePath, ...files.map((name) => path.join(archiveDir, name))];
-  const loaded = await Promise.all(paths.map(async (file) => JSON.parse(await fs.readFile(file, "utf8")) as unknown));
-  if (!loaded.every(validateIssue)) throw new Error("A bundled sample issue is invalid");
-  return loaded as Issue[];
-}
-
-async function savedIssues(): Promise<Issue[]> {
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
-    const issues: Issue[] = [];
-    let cursor: string | undefined;
-    do {
-      const page = await list({ prefix: "issues/", cursor, limit: 100 });
-      const loaded = await Promise.all(page.blobs.filter((blob) => blob.pathname.endsWith(".json")).map(async (blob) => {
-        const response = await fetch(blob.url, { cache: "no-store" });
-        if (!response.ok) throw new Error("Could not read an issue from storage");
-        return response.json() as Promise<unknown>;
-      }));
-      issues.push(...loaded.filter(validateIssue));
-      cursor = page.hasMore ? page.cursor : undefined;
-    } while (cursor);
-    return issues;
-  }
-
-  try {
-    const files = (await fs.readdir(localDir)).filter((name) => name.endsWith(".json"));
-    const loaded = await Promise.all(files.map(async (name) => JSON.parse(await fs.readFile(path.join(localDir, name), "utf8")) as unknown));
-    return loaded.filter(validateIssue);
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
-    throw error;
-  }
+  const loaded = await Promise.all(paths.map(async (file) => [file, JSON.parse(await fs.readFile(file, "utf8")) as unknown] as const));
+  const bad = loaded.find(([, issue]) => !validateIssue(issue));
+  if (bad) throw new Error(`Invalid issue file: ${path.relative(process.cwd(), bad[0])}`);
+  return loaded.map(([, issue]) => issue as Issue);
 }
 
 export async function listIssues(): Promise<Issue[]> {
-  const samples = await sampleIssues();
-  const saved = await savedIssues();
-  const unique = new Map([...samples, ...saved].map((issue) => [issue.slug, issue]));
+  const unique = new Map((await readIssues()).map((issue) => [issue.slug, issue]));
   return [...unique.values()].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
 export async function getIssue(slug: string): Promise<Issue | undefined> {
   return (await listIssues()).find((issue) => issue.slug === slug);
-}
-
-export async function publishIssue(issue: Issue): Promise<void> {
-  if (await getIssue(issue.slug)) throw new Error("An issue with this slug already exists");
-  const body = JSON.stringify(issue, null, 2);
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
-    await put(`issues/${issue.slug}.json`, body, { access: "public", addRandomSuffix: false, contentType: "application/json" });
-    return;
-  }
-  if (process.env.VERCEL) throw new Error("Connect a Vercel Blob store before publishing");
-  await fs.mkdir(localDir, { recursive: true });
-  await fs.writeFile(path.join(localDir, `${issue.slug}.json`), body, { flag: "wx" });
 }

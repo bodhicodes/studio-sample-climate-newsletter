@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ReportList } from "@/components/report-list";
 import { formatDate } from "@/lib/format";
-import { getIssue } from "@/lib/issues";
-
-export const dynamic = "force-dynamic";
+import { getIssue, listIssues } from "@/lib/issues";
 
 const eyebrow = "text-sm font-bold uppercase tracking-label text-accent";
+
+export async function generateStaticParams() {
+  return (await listIssues()).map((issue) => ({ slug: issue.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;

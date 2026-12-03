@@ -8,28 +8,24 @@ The home page presents the latest edition and three sample archive editions. Eac
 
 1. Install Node.js 24.
 2. In this folder, run `npm install` and then `npm run dev`.
-3. Open `http://localhost:3000`. The sample issue works without a key.
+3. Open `http://localhost:3000`.
 
 The four sample issues draw from original sources checked on 3 December 2026. Their edition dates make the sample archive easy to explore; they do not represent a record of live publication on those dates. Open the source behind a report before using a claim in your own work.
 
-## Add a key
-
-Copy `.env.example` to `.env.local` and replace the example values. **Key** means the key from the model provider you choose. Set `MODEL_PROVIDER` to `openai` or `anthropic` and set `MODEL_NAME` to a model available to your account. The optional `/api/draft` endpoint uses this key on the server to draft only a title and opening note from reports you have already checked. The public site and publishing endpoint do not need a model key.
-
-`PUBLISH_TOKEN` is a separate long random value that lets your scheduled task publish. Keep both values in `.env.local` on your computer and in Vercel's environment settings if deployed. Never paste either into a page, public prompt, commit or URL. The sample `.env.example` contains placeholders only.
-
 ## Publish a new issue
 
-1. Research original sources and check each claim you plan to use. Record a source link and checked date for every report.
-2. Copy `data/sample-issue.json` to a new JSON file. Give it a new `slug`, title, date, opening note, closing note and at least ten reports. A slug cannot be reused.
-3. With the app running, use `node --env-file=.env.local scripts/publish.mjs your-issue.json`. The script prints the new page's address. A scheduled Claude task can run the same script after it has checked the reports.
-4. Open the new issue and its source links. Correct the JSON before publishing if a source has changed.
+Each issue is one JSON file in `data/archive/`. A new issue is a new file, and pushing it to GitHub publishes it: Vercel rebuilds the site on every push. There is no database, storage service or publishing key.
 
-The publish route is `POST /api/issues` with an `Authorization: Bearer <PUBLISH_TOKEN>` header. It refuses missing fields, fewer than ten reports, non-HTTPS source links and duplicate slugs. `GET /api/issues` returns published issues. A sample task brief is in `PUBLISHING.md`.
+1. Research original sources and check each claim you plan to use. Record a source link and checked date for every report.
+2. Copy `data/sample-issue.json` to `data/archive/<slug>.json`. Give it a new `slug`, title, date, opening note, closing note and at least ten reports. A slug cannot be reused.
+3. Run `npm run build`. The build stops and names the file if an issue is missing a field, has fewer than ten reports or a non-HTTPS source link.
+4. Make a save point and push. The new issue is live a minute or two later.
+
+A scheduled Claude task can do all four steps; a sample task brief is in `PUBLISHING.md`.
 
 ## Deploy
 
-Create a Vercel project from your own repository. In the project's Storage tab, create a **public Blob store** and connect it to the project. Vercel sets `BLOB_READ_WRITE_TOKEN`. Add `PUBLISH_TOKEN` and, only if you use model drafting, the three `MODEL_*` values in Vercel's environment settings. Deploy again after changing environment values. Published issues are stored in Blob; while developing without Blob, new issues go into the ignored `.local/issues/` folder. The four sample issues stay in `data/` so a fresh copy of the project has something to show.
+Create a Vercel project from your own repository. It needs no environment variables or storage.
 
 ## What to change for your version
 

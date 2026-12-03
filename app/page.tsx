@@ -2,8 +2,6 @@ import Link from "next/link";
 import { formatDate } from "@/lib/format";
 import { listIssues } from "@/lib/issues";
 
-export const dynamic = "force-dynamic";
-
 const eyebrow = "text-sm font-bold uppercase tracking-label text-accent";
 
 export default async function Home() {

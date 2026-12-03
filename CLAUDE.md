@@ -24,7 +24,7 @@ This site publishes a weekly web edition with at least ten short reports.
 - Put the source and checked date on the issue page beside each report, including any number used in its summary or detail.
 
 ## Ask before adding
-- Ask before adding a package or service. The current app needs only Next.js, Tailwind and Vercel Blob. Ask before adding a new top-level folder.
-- Never put a key or publishing token in browser code, committed files, a URL, or a log. `.env.local` stays local.
+- Ask before adding a package or service. The current app needs only Next.js and Tailwind. Ask before adding a new top-level folder.
+- Never put a key in browser code, committed files, a URL, or a log. `.env.local` stays local.
 
 The reference repository is study material. Fellows should read it on GitHub, then build in their own project folder. Do not make this repository their remote or push a fellow's work here.
